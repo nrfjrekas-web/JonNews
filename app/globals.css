@@ -42,17 +42,20 @@ footer a{color:#fff;margin-right:16px;display:inline-block}
 
 /* HP */
 @media(max-width:700px){
-  .top{justify-content:center}
-  .top form{display:flex;width:100%}
-  .top input{flex:1}
-  header details{display:block;padding:0 16px 8px}
-  header summary{font-weight:700;padding:8px 0;cursor:pointer}
+  .top{flex-wrap:nowrap;gap:10px;padding-block:8px}
+  .top>a{flex:0 0 auto}
+  .logo{display:block;width:130px}
+  .top form{display:flex;flex:1;min-width:0;gap:4px}
+  .top input{flex:1;width:0;height:40px;font-size:14px}
+  .top button{height:40px;padding:0 12px;font-size:14px}
+  header details{display:block;padding:0 16px 6px}
+  header summary{font-weight:700;padding:6px 0;cursor:pointer}
   nav{display:none}
   header details[open]+nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .breaking a{display:block;margin:4px 0 0}
-  .lead{grid-template-columns:1fr}
+  .breaking{font-size:14px}
+  .breaking a{margin-left:10px}
+  h1{margin:16px 0 8px}
   h2{font-size:20px}
-  button,.share a{min-height:44px}
-  .share>a,.share>button{flex:1 1 40%;text-align:center}
+  .share>a,.share>button{flex:1 1 40%;min-height:44px;text-align:center}
   footer a{display:block;padding:4px 0}
 }
