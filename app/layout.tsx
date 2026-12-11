@@ -31,7 +31,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
       <details><summary>Menu</summary></details>
       <nav className="wrap">{cats?.map(c => <Link key={c.id} href={`/${c.slug}`}>{c.name}</Link>)}</nav>
     </header>
-    {!!hot?.length && <aside className="breaking"><div className="wrap"><b>{s.breaking_label}</b>{hot.map((a: any) => <Link key={a.id} href={url(a)}>{a.title}</Link>)}</div></aside>}
+    {!!hot?.length && <aside className="breaking"><div className="wrap"><b>Terkini</b><div className="ticker"><span>{hot.map((a: any) => <Link key={a.id} href={url(a)}>{a.title}</Link>)}</span></div></div></aside>} 
     <main className="wrap">{children}</main>
     <footer><div className="wrap"><img src={s.logo_dark_url} alt={s.site_name} className="logo" />
       {s.footer_text && <p className="foot-text">{s.footer_text}</p>}
