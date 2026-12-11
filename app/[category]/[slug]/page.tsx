@@ -29,7 +29,7 @@ export default async function Article({ params }: any) {
   return <><article className="article">
     <p><Link href="/">Beranda</Link> / <Link href={`/${category}`}>{a.categories.name}</Link></p>
     <h1>{a.title}</h1><p>{a.excerpt}</p>
-    <small>Oleh {a.profiles?.full_name}. Terbit {date(a.published_at)}, diperbarui {date(a.updated_at)}</small>
+    <small>Oleh {a.profiles?.full_name}. Terbit {date(a.published_at)}, diperbarui {date(a.updated_at)}. {Number(a.views || 0).toLocaleString("id-ID")} kali dibaca</small>
     {a.featured_image && <figure style={{ margin: '16px 0' }}><img src={a.featured_image} alt={a.image_caption || a.title} /><figcaption>{a.image_caption} {a.image_credit && `(Foto: ${a.image_credit})`}</figcaption></figure>}
     {a.content.split(/\n{2,}/).map((block: string, i: number) => {
       const yt = block.trim().match(/^https:\/\/(?:www\.)?(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})\S*$/);
