@@ -9,6 +9,11 @@
    where id=(select id from auth.users where email='email@anda.com');
 6. Project Settings > API: salin Project URL dan anon/publishable key. JANGAN pakai service_role.
 
+### 1b. Migrasi v2 (WAJIB sebelum menjalankan versi ini)
+SQL Editor > tempel seluruh `supabase/migration_v2.sql` > Run. Aman diulang. Isinya: pengaturan situs, halaman info,
+suka, komentar, dan hak akses admin untuk kategori. Setelah itu, di Cloudflare tambahkan variabel `SUPABASE_SECRET_KEY`
+(service_role, hanya sebagai secret server, jangan pakai prefix NEXT_PUBLIC) agar tombol tambah/ubah pengguna berfungsi.
+
 ## 2. Jalankan lokal (Node.js 20+)
     cp .env.example .env.local   # isi URL dan key
     npm install
@@ -43,10 +48,20 @@ Project Pages `jonnews` > Settings:
 - Bindings > Service binding: nama `APP`, service `jonnews-app`
 Lalu Deployments > Retry deployment.
 
-## Mengelola pengguna dan kategori
-Lewat Supabase Table Editor: `profiles` (role, is_active) dan `categories`.
+## Mengelola situs lewat /admin
+- Artikel: tulis, jadwalkan, lihat jumlah dibaca, suka, dan komentar per artikel.
+- Komentar: setujui, tandai spam, atau hapus. Mode moderasi diatur di Pengaturan.
+- Kategori (Admin): tambah, ganti nama, urutkan, aktif/nonaktif, hapus. Alamat kategori tidak bisa diganti setelah dibuat.
+- Halaman (Admin): isi Tentang, Redaksi, Kontak, dst (Markdown), tambah halaman baru, atur urutan footer.
+- Pengaturan (Admin): nama, slogan, logo, warna, kontak, media sosial, footer, jumlah berita, serta saklar dibaca/suka/komentar.
+- Pengguna (Admin): tambah, ganti nama, ganti peran, aktif/nonaktif, ganti password. Admin hanya mengelola Editor dan Penulis;
+  Super Admin juga mengelola Admin.
+
+## Pembaca
+Halaman artikel menampilkan jumlah dibaca, tombol suka, dan komentar. Suka dibatasi satu per perangkat (ID acak di browser).
+Komentar memakai jebakan bot, batas kecepatan, daftar kata terlarang, dan tautan otomatis masuk moderasi.
 
 ## Belum termasuk
-Editor visual (sekarang Markdown), halaman kelola pengguna/kategori/media/pengaturan, preview sebelum terbit,
+Editor visual (sekarang Markdown), pustaka media, preview sebelum terbit,
 grafik tayangan, log aktivitas, revisi artikel, newsletter, halaman penulis, rate limit tayangan.
 Redirect slug lama memakai 308 (setara 301 untuk SEO).

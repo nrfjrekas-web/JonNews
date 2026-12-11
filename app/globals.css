@@ -59,3 +59,13 @@ footer a{color:#fff;margin-right:16px;display:inline-block}
   .share>a,.share>button{flex:1 1 40%;min-height:44px;text-align:center}
   footer a{display:block;padding:4px 0}
 }
+
+/* Interaksi pembaca */
+.stats-bar{font-weight:700;color:var(--navy);margin:6px 0}
+.engage{margin:24px 0;border-top:1px solid #dde1ec;padding-top:16px}
+.like{background:#fff;color:var(--red);border-color:var(--red)}
+.like.on{background:var(--red);color:#fff}
+.comment{border-bottom:1px solid #dde1ec;padding:10px 0}
+.comment p{margin:4px 0 0;white-space:pre-wrap}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.foot-text{color:#fff;opacity:.85}

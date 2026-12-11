@@ -9,3 +9,7 @@
 .table th,.table td{padding:10px;text-align:left;border-bottom:1px solid #dde1ec;overflow-wrap:normal}
 .table th{background:#f1f3f9}
 .act{display:flex;gap:6px}
+fieldset{border:1px solid #dde1ec;border-radius:8px;display:grid;gap:10px;padding:12px 14px}
+legend{font-weight:700;color:#0b1f5c;padding:0 6px}
+.form label small{display:block;color:#4a5268}
+.table td input:not([type=checkbox]){width:100%;min-width:120px}
