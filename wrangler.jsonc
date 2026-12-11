@@ -1,5 +1,5 @@
 {
-  "name": "jonnews-app",
+  "name": "jonnews",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
