@@ -15,7 +15,7 @@
     npm run dev                  # http://localhost:3000, dashboard di /admin
 
 ## 3. Push ke GitHub
-Buat repository kosong di github.com/new (tanpa README), lalu di folder jonnews:
+Pertama kali (repository kosong sudah dibuat di github.com/new):
 
     git init
     git add .
@@ -24,13 +24,24 @@ Buat repository kosong di github.com/new (tanpa README), lalu di folder jonnews:
     git remote add origin https://github.com/USERNAME/jonnews.git
     git push -u origin main
 
-Saat diminta password, pakai Personal Access Token, atau login lewat browser.
-Update berikutnya: `git add . && git commit -m "pesan" && git push`
+Sudah pernah push: timpa folder lama dengan isi zip ini, lalu
 
-## 4. Online (Vercel)
-vercel.com > Add New Project > import repo > isi 3 Environment Variables dari `.env.example`
-(NEXT_PUBLIC_SITE_URL = domain produksi) > Deploy. Setelah URL didapat, perbarui variabel itu lalu Redeploy.
-Preview WhatsApp hanya bisa diuji di URL publik.
+    git add .
+    git commit -m "siap Cloudflare"
+    git push
+
+## 4. Worker (aplikasi)
+Cloudflare > Workers & Pages > Create > impor repository `jonnews`, nama `jonnews-app`.
+- Build command: `npx opennextjs-cloudflare build`
+- Deploy command: `npx opennextjs-cloudflare deploy`
+- Build variables: NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY,
+  NEXT_PUBLIC_SITE_URL=https://jonnews.pages.dev
+
+## 5. Pages (alamat jonnews.pages.dev), setelah Worker berhasil
+Project Pages `jonnews` > Settings:
+- Build: Root directory `pages-proxy`, Build command kosong, Output directory `public`
+- Bindings > Service binding: nama `APP`, service `jonnews-app`
+Lalu Deployments > Retry deployment.
 
 ## Mengelola pengguna dan kategori
 Lewat Supabase Table Editor: `profiles` (role, is_active) dan `categories`.
